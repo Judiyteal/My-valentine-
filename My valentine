@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine 💌</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      margin-bottom: 25px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 25px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+      font-size: 18px;
+    }
+
+    #noBtn {
+      background: #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Do you wanna be my Valentine? 💖</h1>
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No 😐</button>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+
+    let size = 18;
+
+    noBtn.addEventListener("click", () => {
+      size += 10;
+      yesBtn.style.fontSize = size + "px";
+      yesBtn.style.padding = (size / 1.5) + "px";
+    });
+
+    yesBtn.addEventListener("click", () => {
+      document.body.innerHTML = `
+        <div style="
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          height:100vh;
+          font-family:Arial;
+          background:#ff9a9e;
+          color:white;
+          text-align:center;">
+          <h1>Yaaay 💘<br>Happy Valentine! 🥰</h1>
+        </div>
+      `;
+    });
+  </script>
+
+</body>
+</html>
